@@ -1,0 +1,132 @@
+/* Reset y estilo global */
+* {
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #111;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, #666 10%, silver);
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 120px);
+  border-radius: 0 0 100% 100%;
+}
+
+canvas {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  transform: translate3d(0, 0, 100px);
+  z-index: 3;
+}
+
+/* Tesla Coil */
+.tesla-coil__head {
+  border-radius: 100%;
+  height: 50px;
+  width: 50px;
+  background: radial-gradient(circle at 60% 40%, silver 50%, #000), silver;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translate3d(0, 0, 100px);
+  z-index: 3;
+  perspective: 350px;
+  transform-style: preserve-3d;
+}
+
+.tesla-coil__head--active {
+  box-shadow: 0 0 15px 4px #a537fd;
+}
+
+.tesla-coil__body {
+  height: 180px;
+  width: 10px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(90deg, #666 10%, silver);
+  transform: translate(-50%, 0) rotateX(-30deg);
+  perspective: 350px;
+  transform-style: preserve-3d;
+}
+
+.tesla-coil__ring {
+  content: '';
+  border-radius: 100%;
+  border: 15px solid #555;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 0) rotateX(90deg);
+}
+
+/* Rings específicos */
+.tesla-coil__ring:nth-of-type(1) {
+  --size: 60;
+  height: calc(var(--size) * 1px);
+  width: calc(var(--size) * 1px);
+  top: 10%;
+}
+
+.tesla-coil__ring:nth-of-type(2) {
+  --size: 70;
+  height: calc(var(--size) * 1px);
+  width: calc(var(--size) * 1px);
+  top: 20%;
+}
+
+.tesla-coil__ring:nth-of-type(3) {
+  --size: 80;
+  height: calc(var(--size) * 1px);
+  width: calc(var(--size) * 1px);
+  top: 30%;
+}
+
+.tesla-coil__base {
+  height: 60px;
+  width: 60px;
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateY(35deg);
+  transform-style: preserve-3d;
+}
+
+.tesla-coil__base div {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: silver;
+}
+
+.tesla-coil__base div:nth-of-type(1) {
+  background: #333;
+  transform: rotateY(270deg) translateX(-50%);
+  transform-origin: center left;
+}
+
+.tesla-coil__base div:nth-of-type(2) {
+  transform: rotateX(90deg) translateY(-50%);
+  transform-origin: top center;
+}
+
+.tesla-coil__base div:nth-of-type(3) {
+  background: #666;
+  transform: translateZ(30px); /* 60px / 2 */
+}
